@@ -2,7 +2,7 @@
 	<!-- Install PWA dialog -->
 	<Dialog v-model="showDialog">
 		<template #body-title>
-			<h2 class="text-lg font-bold">{{ __("Install Frappe HR") }} </h2>
+			<h2 class="text-lg font-bold">{{ appName ? __("Install {0}", [appName]) : __("Install Frappe HR") }} </h2>
 		</template>
 		<template #body-content>
 			<p>{{ __("Get the app on your device for easy access & a better experience!") }} </p>
@@ -53,11 +53,18 @@
 </template>
 
 <script setup>
-import { ref } from "vue"
+import { ref, computed } from "vue"
 
-import { Dialog, Popover, FeatherIcon } from "frappe-ui"
+import { Dialog, Popover, FeatherIcon, Button, createResource } from "frappe-ui"
 
 // Initialize deferredPrompt for use later to show browser install prompt.
+const branding = createResource({
+	url: "pidyen_customizations.api.get_branding",
+	auto: true,
+})
+
+const appName = computed(() => branding.data?.company_name || "")
+
 const deferredPrompt = ref(null)
 const showDialog = ref(false)
 const iosInstallMessage = ref(false)

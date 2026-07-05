@@ -3,9 +3,15 @@
 		<ion-content class="ion-padding">
 			<div class="flex h-screen w-screen flex-col justify-center bg-white">
 				<div class="flex flex-col mx-auto gap-3 items-center">
-					<FrappeHRLogo class="h-8 w-8" />
+					<img
+						v-if="branding.data?.company_logo"
+						:src="branding.data.company_logo"
+						:alt="branding.data.company_name"
+						class="h-12 w-auto max-w-[200px] object-contain"
+					/>
+					<FrappeHRLogo v-else class="h-8 w-8" />
 					<div class="text-3xl font-semibold text-gray-900 text-center">
-						{{ __("Login to Frappe HR") }}
+						{{ branding.data?.company_name ? __("Login to {0}", [branding.data.company_name]) : __("Login to Frappe HR") }}
 					</div>
 				</div>
 
@@ -173,6 +179,11 @@ const user_pass_login_disabled = createResource({
 
 const authProviders = createResource({
 	url: "hrms.api.oauth.oauth_providers",
+	auto: true,
+})
+
+const branding = createResource({
+	url: "pidyen_customizations.api.get_branding",
 	auto: true,
 })
 </script>

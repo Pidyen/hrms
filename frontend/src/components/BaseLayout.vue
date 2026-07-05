@@ -6,7 +6,7 @@
 					<div class="flex flex-row justify-between items-center">
 						<div class="flex flex-row items-center gap-2">
 							<h2 class="text-xl font-bold text-gray-900">
-								{{ props.pageTitle || __("Frappe HR") }}
+								{{ props.pageTitle || branding.data?.company_name || __("Frappe HR") }}
 							</h2>
 						</div>
 						<div class="flex flex-row items-center gap-3 ml-auto">
@@ -50,13 +50,18 @@
 
 <script setup>
 import { IonHeader, IonContent, IonPage } from "@ionic/vue"
-import { FeatherIcon, Avatar } from "frappe-ui"
+import { FeatherIcon, Avatar, createResource } from "frappe-ui"
 
 import { unreadNotificationsCount } from "@/data/notifications"
 
 import { inject } from "vue"
 
 const user = inject("$user")
+
+const branding = createResource({
+	url: "pidyen_customizations.api.get_branding",
+	auto: true,
+})
 
 const props = defineProps({
 	pageTitle: {
